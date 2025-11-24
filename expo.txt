@@ -1,0 +1,10 @@
+1. Todo List
+React Native + Expo
+저장: @react-native-async-storage/async-storage
+날짜선택: @react-native-community/datetimepicker
+카메라/이미지: expo-image-picker
+스타일: React Native StyleSheet
+웹배포: Vercel + gitHub 연동
+
+mobile install
+Expo Go - testing program
