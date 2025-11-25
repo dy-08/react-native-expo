@@ -1,6 +1,18 @@
-import { View, Text, StyleSheet, ScrollView, FlatList, TextInput, TouchableOpacity, Pressable } from 'react-native';
+import {
+    View,
+    Text,
+    StyleSheet,
+    ScrollView,
+    FlatList,
+    TextInput,
+    TouchableOpacity,
+    Pressable,
+    Image,
+    ActivityIndicator,
+    KeyboardAvoidingView,
+} from 'react-native';
 import uuid from 'react-native-uuid';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function App() {
     const arrayValues = [
@@ -36,6 +48,34 @@ export default function App() {
 
     const handlePress = () => alert('Long Pressed!');
 
+    const [loading, setLoading] = useState(true);
+    useEffect(() => {
+        setTimeout(() => setLoading(false), 2000);
+    }, []);
+
+    if (loading) {
+        return (
+            <View style={styles.container}>
+                <ActivityIndicator size='large' color='tomato' />
+                <Text>로딩 스피너(loading spinner)</Text>
+            </View>
+        );
+    }
+
+    return (
+        <KeyboardAvoidingView style={styles.container}>
+            {/* KeyboardAvoidingView: ios만 별도적용해야됨 */}
+            <Text>로딩 완료</Text>
+            <TextInput value={text} onChangeText={setText} style={styles.input} />
+            <Text>확인: {text}</Text>
+            {loading && (
+                <View style={styles.overlay}>
+                    <ActivityIndicator size='small' color='crimson' />
+                    <Text>불러오는 중</Text>
+                </View>
+            )}
+        </KeyboardAvoidingView>
+    );
     return (
         <View style={styles.container}>
             {/* options */}
@@ -104,7 +144,7 @@ export default function App() {
             {/* Pressable */}
             {/* 터치할때 버튼색상을 바꿀 수 있음 */}
             {/* pressed: 버튼이 눌러졌는지 알 수 있는 파람 */}
-            <Pressable
+            {/* <Pressable
                 style={{
                     padding: 20,
                     backgroundColor: 'orange',
@@ -129,7 +169,11 @@ export default function App() {
                 onLongPress={() => alert('Long Pressed!')}
             >
                 <Text>onLongPress Event</Text>
-            </Pressable>
+            </Pressable> */}
+            <Image source={{ uri: 'https://picsum.photos/200' }} style={{ width: 200, height: 200 }}></Image>
+            {/* ActivityIndicator: options(1. size: 'large', 'small' {50}:Android만 숫자로 크기조절가능 2.color= 'blue') */}
+            {/* <ActivityIndicator size='large' color='tomato' />
+            <Text>로딩 스피너(loading spinner)</Text> */}
         </View>
     );
 }
@@ -137,6 +181,21 @@ const styles = StyleSheet.create({
     container: {
         padding: 20,
         marginTop: 40,
+    },
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    overlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: 'rgba(0,0,0,0.25)',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     main: {
         fontSize: 20,
@@ -168,5 +227,10 @@ const styles = StyleSheet.create({
         width: 20,
         height: 20,
         color: 'white',
+    },
+    input: {
+        borderWidth: 1,
+        padding: 8,
+        borderRadius: 8,
     },
 });

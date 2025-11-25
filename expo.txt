@@ -8,3 +8,5 @@ React Native + Expo
 
 mobile install
 Expo Go - testing program
+
+npx expo start --clear --tunnel
