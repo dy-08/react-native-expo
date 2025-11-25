@@ -9,4 +9,20 @@ React Native + Expo
 mobile install
 Expo Go - testing program
 
+project
+npx create-expo-app 폴더명 --template blank
+
+run
 npx expo start --clear --tunnel
+
+date time picker install
+npx expo install @react-native-community/datetimepicker
+
+image picker install
+npx expo install expo-image-picker
+
+react-native-vector-icons
+https://oblador.github.io/react-native-vector-icons/#AntDesign
+
+react-native-vector-icons install
+npm install --save react-native-vector-icons
